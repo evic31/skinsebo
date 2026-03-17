@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skincare Rutina Definitiva v2</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f5f3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #1a1a1a; }
+.root { max-width: 560px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 4px; }
+.title { font-size: 24px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }
+.note { font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 16px; }
+
+/* Phase tabs */
+.phase-tabs { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+.phase-tab { padding: 12px 16px; border-radius: 10px; border: 1px solid #e0e0e0; cursor: pointer; background: #fff; text-align: left; font-family: inherit; transition: all 0.15s; }
+.phase-tab.active { border-color: #1a1a1a; background: #1a1a1a; color: #fff; }
+.phase-tab .pt-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; margin-bottom: 2px; }
+.phase-tab .pt-title { font-size: 14px; font-weight: 600; }
+.phase-tab .pt-sub { font-size: 12px; opacity: 0.7; margin-top: 2px; }
+.phase-tab.active .pt-label, .phase-tab.active .pt-sub { opacity: 0.7; }
+
+/* Week toggle (for phase 3) */
+.week-toggle { display: flex; gap: 0; margin-bottom: 16px; border: 1px solid #ccc; border-radius: 8px; overflow: hidden; }
+.wtab { flex: 1; padding: 9px; text-align: center; font-size: 13px; font-weight: 500; cursor: pointer; background: transparent; border: none; color: #666; font-family: inherit; transition: all 0.15s; }
+.wtab.active { background: #1a1a1a; color: #fff; }
+
+.days { display: flex; flex-direction: column; gap: 8px; }
+.day-row { border: 1px solid #e0e0e0; border-radius: 12px; overflow: hidden; background: #fff; }
+.day-header { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #f9f9f7; border-bottom: 1px solid #e0e0e0; flex-wrap: wrap; gap: 6px; }
+.day-name { font-size: 14px; font-weight: 600; color: #1a1a1a; min-width: 80px; }
+.day-badge { font-size: 11px; padding: 3px 8px; border-radius: 20px; border: 1px solid; font-weight: 500; }
+.badge-work { background: #fff8e1; color: #8a6d00; border-color: #f0c040; }
+.badge-off { background: #e8f5e9; color: #2e7d32; border-color: #81c784; }
+.badge-derm { background: #fce4ec; color: #c62828; border-color: #ef9a9a; }
+.badge-keto { background: #e8eaf6; color: #283593; border-color: #9fa8da; }
+
+.routines { display: flex; gap: 8px; padding: 10px 12px; flex-wrap: wrap; }
+.routine-block { flex: 1; min-width: 140px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px 12px; background: #fff; }
+.rb-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #999; margin-bottom: 4px; }
+.rb-time { font-size: 12px; font-weight: 600; color: #666; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid #eee; }
+.rb-step { font-size: 12px; color: #555; padding: 3px 0; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.rb-step:last-child { border-bottom: none; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.active-tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 10px; font-weight: 500; margin-left: 2px; }
+.tag-retinol { background: #fffbe0; color: #7a6000; }
+.tag-bha { background: #eef1f3; color: #4a5568; }
+.tag-safe { background: #e8f5e9; color: #2e7d32; }
+.tag-derm { background: #fce4ec; color: #c62828; }
+.tag-keto { background: #e8eaf6; color: #283593; }
+.tag-kelual { background: #f3e5f5; color: #6a1b9a; }
+
+.work-only { padding: 10px 12px; }
+.safe-block { border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px 12px; background: #fff; }
+.safe-note { font-size: 11px; color: #aaa; font-style: italic; margin-top: 8px; }
+
+.info-box { margin-top: 12px; padding: 12px 14px; border-radius: 8px; border: 1px solid #90caf9; background: #e3f2fd; font-size: 12px; color: #1565c0; line-height: 1.6; }
+.warn-box { margin-top: 10px; padding: 12px 14px; border-radius: 8px; border: 1px solid #ffcc80; background: #fff8e1; font-size: 12px; color: #8a5200; line-height: 1.6; }
+.derm-box { margin-top: 10px; padding: 12px 14px; border-radius: 8px; border: 1px solid #ef9a9a; background: #fce4ec; font-size: 12px; color: #b71c1c; line-height: 1.6; }
+
+.section-title { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 10px; margin-top: 4px; }
+.simple-block { border: 1px solid #e0e0e0; border-radius: 12px; overflow: hidden; background: #fff; margin-bottom: 8px; }
+.simple-header { padding: 10px 14px; background: #f9f9f7; border-bottom: 1px solid #e0e0e0; font-size: 13px; font-weight: 600; color: #1a1a1a; }
+.simple-body { padding: 10px 14px; }
+.simple-row { font-size: 12px; color: #555; padding: 4px 0; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; gap: 8px; }
+.simple-row:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+<div class="root">
+  <div class="label">Turno de noche · Patrón 5–2</div>
+  <div class="title">Tu rutina definitiva</div>
+  <div class="note">Actualizada con pauta dermatológica. Selecciona la fase en la que estás ahora mismo.</div>
+
+  <!-- PHASE TABS -->
+  <div class="phase-tabs">
+    <button class="phase-tab active" onclick="showPhase('brote', this)">
+      <div class="pt-label">Fase 1 · Primeros 6 días</div>
+      <div class="pt-title">🔴 Brote activo — Celestoderm</div>
+      <div class="pt-sub">Rutina mínima, sin activos, tratamiento médico</div>
+    </button>
+    <button class="phase-tab" onclick="showPhase('preventivo', this)">
+      <div class="pt-label">Fase 2 · Después del brote</div>
+      <div class="pt-title">🟡 Mantenimiento preventivo — Kelual + Ketoconazol</div>
+      <div class="pt-sub">Skin controlada, activos pausados, preventivo nocturno</div>
+    </button>
+    <button class="phase-tab" onclick="showPhase('normal', this)">
+      <div class="pt-label">Fase 3 · Piel estable</div>
+      <div class="pt-title">🟢 Rutina completa — Semana A / B</div>
+      <div class="pt-sub">Retinol y BHA reintroducidos con calma</div>
+    </button>
+  </div>
+
+  <!-- FASE 1: BROTE ACTIVO -->
+  <div id="phase-brote">
+    <div class="section-title">Días 1–3</div>
+    <div class="simple-block">
+      <div class="simple-header">Al despertar</div>
+      <div class="simple-body">
+        <div class="simple-row"><span class="dot" style="background:#4db6ac"></span>Agua micelar (si llevas SPF del día anterior)</div>
+        <div class="simple-row"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee <span style="font-style:italic;font-size:11px;color:#aaa">— o Ketoconazol gel si toca ese día</span></div>
+        <div class="simple-row"><span class="dot" style="background:#ef5350"></span>Celestoderm crema <span class="active-tag tag-derm">2x/día</span></div>
+        <div class="simple-row"><span class="dot" style="background:#90a4ae"></span>SPF oil-free <span class="active-tag tag-safe">obligatorio</span></div>
+      </div>
+    </div>
+    <div class="simple-block">
+      <div class="simple-header">Antes de dormir / siesta</div>
+      <div class="simple-body">
+        <div class="simple-row"><span class="dot" style="background:#4db6ac"></span>Agua micelar</div>
+        <div class="simple-row"><span class="dot" style="background:#5350ef"></span>Ketoconazol gel <span class="active-tag tag-keto">2 días/semana</span> como lavante — aclarar</div>
+        <div class="simple-row"><span class="dot" style="background:#ef5350"></span>Celestoderm crema <span class="active-tag tag-derm">2x/día</span></div>
+        <div class="simple-row"><span class="dot" style="background:#ce93d8"></span>Kelual emulsión <span class="active-tag tag-kelual">hidratante nocturna</span></div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:14px">Días 4–6</div>
+    <div class="simple-block">
+      <div class="simple-header">Al despertar</div>
+      <div class="simple-body">
+        <div class="simple-row"><span class="dot" style="background:#4db6ac"></span>Agua micelar (si llevas SPF del día anterior)</div>
+        <div class="simple-row"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee — o Ketoconazol gel si toca</div>
+        <div class="simple-row"><span class="dot" style="background:#90a4ae"></span>SPF oil-free</div>
+      </div>
+    </div>
+    <div class="simple-block">
+      <div class="simple-header">Antes de dormir / siesta</div>
+      <div class="simple-body">
+        <div class="simple-row"><span class="dot" style="background:#4db6ac"></span>Agua micelar</div>
+        <div class="simple-row"><span class="dot" style="background:#5350ef"></span>Ketoconazol gel (si toca ese día) como lavante — aclarar</div>
+        <div class="simple-row"><span class="dot" style="background:#ef5350"></span>Celestoderm crema <span class="active-tag tag-derm">1x/día</span></div>
+        <div class="simple-row"><span class="dot" style="background:#ce93d8"></span>Kelual emulsión</div>
+      </div>
+    </div>
+
+    <div class="derm-box">⛔ Sin retinol, sin BHA, sin tónico glicólico durante todo el brote. La piel está inflamada y los activos empeorarían la situación.</div>
+    <div class="warn-box">El Ketoconazol gel se usa como lavante (se aplica, se deja unos minutos y se aclara) — no se deja puesto. 2 días a la semana durante 2 semanas.</div>
+    <div class="info-box">SPF oil-free: el Skin Method Age Solution que tienes puede ser demasiado rico para dermatitis seborreica. Considera cambiarlo por un SPF 50 oil-free específico para piel seborreica o mixta, como La Roche-Posay Anthelios Uvmune 400 fluido o Isdin Fusion Water.</div>
+  </div>
+
+  <!-- FASE 2: MANTENIMIENTO PREVENTIVO -->
+  <div id="phase-preventivo" style="display:none">
+    <div class="note" style="margin-bottom:12px">Celestoderm terminado. Ketoconazol gel 2 días/semana como lavante durante 2 semanas. Kelual de noche de forma indefinida como preventivo. Activos fuertes aún en pausa.</div>
+
+    <div class="simple-block">
+      <div class="simple-header">Al despertar — todos los días</div>
+      <div class="simple-body">
+        <div class="simple-row"><span class="dot" style="background:#4db6ac"></span>Agua micelar (si llevas SPF del día anterior)</div>
+        <div class="simple-row"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+        <div class="simple-row"><span class="dot" style="background:#f5a623"></span>Vit C serum <span class="active-tag tag-safe">seguro, puedes reintroducir</span></div>
+        <div class="simple-row"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+        <div class="simple-row"><span class="dot" style="background:#90a4ae"></span>SPF oil-free</div>
+      </div>
+    </div>
+
+    <div class="simple-block" style="margin-top:8px">
+      <div class="simple-header">Días con Ketoconazol (2x/semana, 2 semanas)</div>
+      <div class="simple-body">
+        <div class="simple-row"><span class="dot" style="background:#5350ef"></span>Ketoconazol gel como lavante en lugar del limpiador Numee — aclarar</div>
+        <div class="simple-row" style="font-style:italic;color:#aaa;font-size:11px"><span class="dot" style="background:transparent;border:1px solid #ddd"></span>El resto de pasos igual</div>
+      </div>
+    </div>
+
+    <div class="simple-block" style="margin-top:8px">
+      <div class="simple-header">Antes de dormir / siesta — todos los días</div>
+      <div class="simple-body">
+        <div class="simple-row"><span class="dot" style="background:#4db6ac"></span>Agua micelar</div>
+        <div class="simple-row"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+        <div class="simple-row"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+        <div class="simple-row"><span class="dot" style="background:#ce93d8"></span>Kelual emulsión <span class="active-tag tag-kelual">preventivo nocturno</span></div>
+      </div>
+    </div>
+
+    <div class="derm-box" style="margin-top:12px">⏸ Retinol y BHA siguen en pausa. Espera a que la piel esté claramente estable antes de reintroducirlos. Empieza por el BHA (menos agresivo), y una semana después el retinol si no hay reacción.</div>
+    <div class="info-box" style="margin-top:10px">La Kelual emulsión es el mantenimiento preventivo indefinido — la dermatologa indica usarla de forma continuada por las noches. No la abandones aunque la piel esté bien.</div>
+  </div>
+
+  <!-- FASE 3: RUTINA NORMAL -->
+  <div id="phase-normal" style="display:none">
+    <div class="note" style="margin-bottom:12px">Piel estable. Ketoconazol terminado. Kelual sigue de noche. Activos reintroducidos. Patrón habitual según turno.</div>
+
+    <div class="week-toggle">
+      <button class="wtab active" onclick="showWeek('a',this)">Semana A · L M V S D</button>
+      <button class="wtab" onclick="showWeek('b',this)">Semana B · X J</button>
+    </div>
+
+    <!-- SEMANA A -->
+    <div id="week-a" class="days">
+
+      <div class="day-row">
+        <div class="day-header"><span class="day-name">Lunes</span><span class="day-badge badge-work">Turno noche</span></div>
+        <div class="work-only">
+          <div class="safe-block">
+            <div class="rb-label">Al despertar · Rutina segura todo el día</div>
+            <div class="rb-step"><span class="dot" style="background:#4db6ac"></span>Agua micelar (si llevas SPF)</div>
+            <div class="rb-step"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+            <div class="rb-step"><span class="dot" style="background:#f5a623"></span>Vit C serum <span class="active-tag tag-safe">seguro</span></div>
+            <div class="rb-step"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+            <div class="rb-step"><span class="dot" style="background:#90a4ae"></span>SPF oil-free</div>
+          </div>
+          <div class="safe-note">Sin retinol ni BHA hoy. Antes de dormir: limpiador + Kelual + contorno.</div>
+        </div>
+      </div>
+
+      <div class="day-row">
+        <div class="day-header"><span class="day-name">Martes</span><span class="day-badge badge-work">Turno noche</span></div>
+        <div class="work-only">
+          <div class="safe-block">
+            <div class="rb-label">Al despertar · Rutina segura todo el día</div>
+            <div class="rb-step"><span class="dot" style="background:#4db6ac"></span>Agua micelar (si llevas SPF)</div>
+            <div class="rb-step"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+            <div class="rb-step"><span class="dot" style="background:#f5a623"></span>Vit C serum <span class="active-tag tag-safe">seguro</span></div>
+            <div class="rb-step"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+            <div class="rb-step"><span class="dot" style="background:#90a4ae"></span>SPF oil-free</div>
+          </div>
+          <div class="safe-note">Sin retinol ni BHA hoy. Antes de dormir: limpiador + Kelual + contorno.</div>
+        </div>
+      </div>
+
+      <div class="day-row">
+        <div class="day-header"><span class="day-name">Miérc–Juev</span><span class="day-badge badge-off">Días libres</span></div>
+        <div class="routines">
+          <div class="routine-block">
+            <div class="rb-label">Al despertar</div>
+            <div class="rb-time">~09:00 h</div>
+            <div class="rb-step"><span class="dot" style="background:#4db6ac"></span>Agua micelar</div>
+            <div class="rb-step"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+            <div class="rb-step"><span class="dot" style="background:#f5a623"></span>Vit C serum</div>
+            <div class="rb-step"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+            <div class="rb-step"><span class="dot" style="background:#90a4ae"></span>SPF oil-free</div>
+          </div>
+          <div class="routine-block">
+            <div class="rb-label">Antes de dormir</div>
+            <div class="rb-time">~23:00 h</div>
+            <div class="rb-step"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+            <div class="rb-step"><span class="dot" style="background:#f9d84a"></span>Retinol (Miérc) <span class="active-tag tag-retinol">activo</span></div>
+            <div class="rb-step"><span class="dot" style="background:#e8c9a0"></span>Tónico + BHA (Juev) <span class="active-tag tag-bha">activo</span></div>
+            <div class="rb-step"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+            <div class="rb-step"><span class="dot" style="background:#ce93d8"></span>Kelual emulsión <span class="active-tag tag-kelual">preventivo</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-row">
+        <div class="day-header"><span class="day-name">Viernes</span><span class="day-badge badge-work">Turno noche</span></div>
+        <div class="work-only">
+          <div class="safe-block">
+            <div class="rb-label">Al despertar · Rutina segura todo el día</div>
+            <div class="rb-step"><span class="dot" style="background:#4db6ac"></span>Agua micelar (si llevas SPF)</div>
+            <div class="rb-step"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+            <div class="rb-step"><span class="dot" style="background:#f5a623"></span>Vit C serum <span class="active-tag tag-safe">seguro</span></div>
+            <div class="rb-step"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+            <div class="rb-step"><span class="dot" style="background:#90a4ae"></span>SPF oil-free</div>
+          </div>
+          <div class="safe-note">Sin retinol ni BHA hoy. Antes de dormir: limpiador + Kelual + contorno.</div>
+        </div>
+      </div>
+
+      <div class="day-row">
+        <div class="day-header"><span class="day-name">Sábado</span><span class="day-badge badge-work">Turno noche</span></div>
+        <div class="work-only">
+          <div class="safe-block">
+            <div class="rb-label">Al despertar · Rutina segura todo el día</div>
+            <div class="rb-step"><span class="dot" style="background:#4db6ac"></span>Agua micelar (si llevas SPF)</div>
+            <div class="rb-step"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+            <div class="rb-step"><span class="dot" style="background:#f5a623"></span>Vit C serum <span class="active-tag tag-safe">seguro</span></div>
+            <div class="rb-step"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+            <div class="rb-step"><span class="dot" style="background:#90a4ae"></span>SPF oil-free</div>
+          </div>
+          <div class="safe-note">Sin retinol ni BHA hoy. Antes de dormir: limpiador + Kelual + contorno.</div>
+        </div>
+      </div>
+
+      <div class="day-row">
+        <div class="day-header"><span class="day-name">Domingo</span><span class="day-badge badge-work">Turno noche</span></div>
+        <div class="work-only">
+          <div class="safe-block">
+            <div class="rb-label">Al despertar · Rutina segura todo el día</div>
+            <div class="rb-step"><span class="dot" style="background:#4db6ac"></span>Agua micelar (si llevas SPF)</div>
+            <div class="rb-step"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+            <div class="rb-step"><span class="dot" style="background:#f5a623"></span>Vit C serum <span class="active-tag tag-safe">seguro</span></div>
+            <div class="rb-step"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+            <div class="rb-step"><span class="dot" style="background:#90a4ae"></span>SPF oil-free</div>
+          </div>
+          <div class="safe-note">Sin retinol ni BHA hoy. Antes de dormir: limpiador + Kelual + contorno.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SEMANA B -->
+    <div id="week-b" class="days" style="display:none">
+
+      <div class="day-row">
+        <div class="day-header"><span class="day-name">Lunes</span><span class="day-badge badge-off">Día libre</span></div>
+        <div class="routines">
+          <div class="routine-block">
+            <div class="rb-label">Al despertar</div>
+            <div class="rb-time">~09:00 h</div>
+            <div class="rb-step"><span class="dot" style="background:#4db6ac"></span>Agua micelar</div>
+            <div class="rb-step"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+            <div class="rb-step"><span class="dot" style="background:#f5a623"></span>Vit C serum</div>
+            <div class="rb-step"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+            <div class="rb-step"><span class="dot" style="background:#90a4ae"></span>SPF oil-free</div>
+          </div>
+          <div class="routine-block">
+            <div class="rb-label">Antes de dormir</div>
+            <div class="rb-time">~23:00 h</div>
+            <div class="rb-step"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+            <div class="rb-step"><span class="dot" style="background:#f9d84a"></span>Retinol serum <span class="active-tag tag-retinol">activo</span></div>
+            <div class="rb-step"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+            <div class="rb-step"><span class="dot" style="background:#ce93d8"></span>Kelual emulsión <span class="active-tag tag-kelual">preventivo</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-row">
+        <div class="day-header"><span class="day-name">Martes</span><span class="day-badge badge-off">Día libre</span></div>
+        <div class="routines">
+          <div class="routine-block">
+            <div class="rb-label">Al despertar</div>
+            <div class="rb-time">~09:00 h</div>
+            <div class="rb-step"><span class="dot" style="background:#4db6ac"></span>Agua micelar</div>
+            <div class="rb-step"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+            <div class="rb-step"><span class="dot" style="background:#f5a623"></span>Vit C serum</div>
+            <div class="rb-step"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+            <div class="rb-step"><span class="dot" style="background:#90a4ae"></span>SPF oil-free</div>
+          </div>
+          <div class="routine-block">
+            <div class="rb-label">Antes de dormir</div>
+            <div class="rb-time">~23:00 h</div>
+            <div class="rb-step"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+            <div class="rb-step"><span class="dot" style="background:#e8c9a0"></span>Tónico glicólico</div>
+            <div class="rb-step"><span class="dot" style="background:#b0bec5"></span>BHA serum <span class="active-tag tag-bha">activo</span></div>
+            <div class="rb-step"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+            <div class="rb-step"><span class="dot" style="background:#ce93d8"></span>Kelual emulsión <span class="active-tag tag-kelual">preventivo</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-row">
+        <div class="day-header"><span class="day-name">Miércoles</span><span class="day-badge badge-work">Turno noche</span></div>
+        <div class="work-only">
+          <div class="safe-block">
+            <div class="rb-label">Al despertar · Rutina segura todo el día</div>
+            <div class="rb-step"><span class="dot" style="background:#4db6ac"></span>Agua micelar (si llevas SPF)</div>
+            <div class="rb-step"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+            <div class="rb-step"><span class="dot" style="background:#f5a623"></span>Vit C serum <span class="active-tag tag-safe">seguro</span></div>
+            <div class="rb-step"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+            <div class="rb-step"><span class="dot" style="background:#90a4ae"></span>SPF oil-free</div>
+          </div>
+          <div class="safe-note">Sin retinol ni BHA hoy. Antes de dormir: limpiador + Kelual + contorno.</div>
+        </div>
+      </div>
+
+      <div class="day-row">
+        <div class="day-header"><span class="day-name">Jueves</span><span class="day-badge badge-work">Turno noche</span></div>
+        <div class="work-only">
+          <div class="safe-block">
+            <div class="rb-label">Al despertar · Rutina segura todo el día</div>
+            <div class="rb-step"><span class="dot" style="background:#4db6ac"></span>Agua micelar (si llevas SPF)</div>
+            <div class="rb-step"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+            <div class="rb-step"><span class="dot" style="background:#f5a623"></span>Vit C serum <span class="active-tag tag-safe">seguro</span></div>
+            <div class="rb-step"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+            <div class="rb-step"><span class="dot" style="background:#90a4ae"></span>SPF oil-free</div>
+          </div>
+          <div class="safe-note">Sin retinol ni BHA hoy. Antes de dormir: limpiador + Kelual + contorno.</div>
+        </div>
+      </div>
+
+      <div class="day-row">
+        <div class="day-header"><span class="day-name">Viernes</span><span class="day-badge badge-off">Día libre</span></div>
+        <div class="routines">
+          <div class="routine-block">
+            <div class="rb-label">Al despertar</div>
+            <div class="rb-time">~09:00 h</div>
+            <div class="rb-step"><span class="dot" style="background:#4db6ac"></span>Agua micelar</div>
+            <div class="rb-step"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+            <div class="rb-step"><span class="dot" style="background:#f5a623"></span>Vit C serum</div>
+            <div class="rb-step"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+            <div class="rb-step"><span class="dot" style="background:#90a4ae"></span>SPF oil-free</div>
+          </div>
+          <div class="routine-block">
+            <div class="rb-label">Antes de dormir</div>
+            <div class="rb-time">~23:00 h</div>
+            <div class="rb-step"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+            <div class="rb-step"><span class="dot" style="background:#f9d84a"></span>Retinol serum <span class="active-tag tag-retinol">activo</span></div>
+            <div class="rb-step"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+            <div class="rb-step"><span class="dot" style="background:#ce93d8"></span>Kelual emulsión <span class="active-tag tag-kelual">preventivo</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-row">
+        <div class="day-header"><span class="day-name">Sábado</span><span class="day-badge badge-off">Día libre</span></div>
+        <div class="routines">
+          <div class="routine-block">
+            <div class="rb-label">Al despertar</div>
+            <div class="rb-time">~09:00 h</div>
+            <div class="rb-step"><span class="dot" style="background:#4db6ac"></span>Agua micelar</div>
+            <div class="rb-step"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+            <div class="rb-step"><span class="dot" style="background:#f5a623"></span>Vit C serum</div>
+            <div class="rb-step"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+            <div class="rb-step"><span class="dot" style="background:#90a4ae"></span>SPF oil-free</div>
+          </div>
+          <div class="routine-block">
+            <div class="rb-label">Antes de dormir</div>
+            <div class="rb-time">~23:00 h</div>
+            <div class="rb-step"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+            <div class="rb-step"><span class="dot" style="background:#e8c9a0"></span>Tónico glicólico</div>
+            <div class="rb-step"><span class="dot" style="background:#b0bec5"></span>BHA serum <span class="active-tag tag-bha">activo</span></div>
+            <div class="rb-step"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+            <div class="rb-step"><span class="dot" style="background:#ce93d8"></span>Kelual emulsión <span class="active-tag tag-kelual">preventivo</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-row">
+        <div class="day-header"><span class="day-name">Domingo</span><span class="day-badge badge-off">Día libre</span></div>
+        <div class="routines">
+          <div class="routine-block">
+            <div class="rb-label">Al despertar</div>
+            <div class="rb-time">~09:00 h</div>
+            <div class="rb-step"><span class="dot" style="background:#4db6ac"></span>Agua micelar</div>
+            <div class="rb-step"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+            <div class="rb-step"><span class="dot" style="background:#f5a623"></span>Vit C serum</div>
+            <div class="rb-step"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+            <div class="rb-step"><span class="dot" style="background:#90a4ae"></span>SPF oil-free</div>
+          </div>
+          <div class="routine-block">
+            <div class="rb-label">Antes de dormir</div>
+            <div class="rb-time">~23:00 h</div>
+            <div class="rb-step"><span class="dot" style="background:#5ecfbf"></span>Limpiador Numee</div>
+            <div class="rb-step"><span class="dot" style="background:#ce93d8"></span>Kelual emulsión <span class="active-tag tag-kelual">preventivo</span></div>
+            <div class="rb-step"><span class="dot" style="background:#f48fb1"></span>Contorno ojos</div>
+            <div class="rb-step" style="font-style:italic;color:#aaa"><span class="dot" style="background:transparent;border:1px solid #ddd"></span>Noche de descanso de activos</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="info-box" style="margin-top:12px">En la fase 3 la Kelual emulsión sustituye a la crema glow en las noches de activos. Si la piel está muy seca puedes poner ambas (crema glow primero, Kelual encima), pero empieza solo con Kelual y ve viendo.</div>
+  </div>
+
+</div>
+
+<script>
+function showPhase(phase, btn) {
+  ['brote','preventivo','normal'].forEach(p => {
+    document.getElementById('phase-'+p).style.display = p === phase ? 'block' : 'none';
+  });
+  document.querySelectorAll('.phase-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function showWeek(w, btn) {
+  document.getElementById('week-a').style.display = w === 'a' ? 'flex' : 'none';
+  document.getElementById('week-b').style.display = w === 'b' ? 'flex' : 'none';
+  document.querySelectorAll('.wtab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
