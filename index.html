@@ -32,7 +32,6 @@ button:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
 .night { border-left:4px solid var(--line); }
 .night.retinal { border-left-color:var(--amber); }
 .night.keto { border-left-color:var(--blue); }
-.new { font-size:13px; font-weight:600; color:var(--green); }
 .box { border-radius:10px; padding:12px 16px; margin-top:10px; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--blue); }
 .box.stop { border-left-color:var(--red); }
 table { width:100%; border-collapse:collapse; }
@@ -52,7 +51,7 @@ a { color:var(--blue); }
   <div class="tabs" id="tabs">
     <button class="tab" data-phase="brote"><b>Fase 1 · Brote activo</b><span>6 días, con Celestoderm y sin activos</span></button>
     <button class="tab" data-phase="recuperacion"><b>Fase 2 · Después del brote</b><span>Dos semanas tranquilas antes de volver a los activos</span></button>
-    <button class="tab" data-phase="estable"><b>Fase 3 · Piel estable</b><span>Vitamina C, retinal y cafeína, uno cada vez</span></button>
+    <button class="tab" data-phase="estable"><b>Fase 3 · Piel estable</b><span>Vitamina C y cafeína a diario, retinal una noche por semana</span></button>
     <button class="tab" data-phase="compra"><b>Compra</b><span>Productos, tienda y precio</span></button>
   </div>
 
@@ -106,17 +105,13 @@ a { color:var(--blue); }
 
   <!-- FASE 3 -->
   <section id="estable" hidden>
-    <h2>¿En qué semana del plan estás?</h2>
-    <div class="seg" id="steps">
-      <button data-step="1">1 y 2</button><button data-step="2">3 y 4</button><button data-step="3">5 y 6</button><button data-step="4">7 o más</button>
-    </div>
-    <p class="note" id="stepnote"></p>
-
+    <div class="box" style="margin-top:20px"><b>Retinal: una noche por semana.</b> Si al cabo de un mes lo toleras bien y quieres más efecto, puedes valorar una segunda noche.</div>
+    <div style="height:10px"></div>
     <div class="card"><h3>Al levantarte <small>todos los días</small></h3><ol id="morning"></ol></div>
 
     <h2>Antes de dormir</h2>
     <div class="seg" id="weeks">
-      <button data-week="a">Semana A</button><button data-week="b">Semana B</button>
+      <button data-week="a">Semana A · libras X y J</button><button data-week="b">Semana B · trabajas X y J</button>
     </div>
     <div id="nights"></div>
 
@@ -124,7 +119,7 @@ a { color:var(--blue); }
     <div class="box stop"><b>Tirantez o descamación fina</b> donde pusiste el retinal: es irritación. Espacia las noches. Si la rojez dura más de dos días, para.</div>
     <div class="box stop"><b>Escamas grasas y rojez</b> en nariz, cejas o barba: puede ser un brote. Para el retinal y la vitamina C, y pasa a la fase 1.</div>
     <div class="box"><b>El retinal,</b> lejos de párpados y contorno de ojos, y nunca la misma noche que el ketoconazol.</div>
-    <div class="box"><b>En pausa:</b> retinol, BHA (ácido salicílico) y tónico glicólico. Con el retinal serían demasiada exfoliación.</div>
+    <div class="box"><b>En pausa:</b> retinol, BHA (ácido salicílico), tónico glicólico y discos de peeling. Con el retinal serían demasiada exfoliación.</div>
     <div class="box"><b>Manchas:</b> una foto al mes con la misma luz. Se valora a los 4-6 meses; el retinal las atenúa, no suele borrarlas.</div>
   </section>
 
@@ -152,47 +147,30 @@ a { color:var(--blue); }
 const DAYS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const WORK = { a:[0,1,4,5,6], b:[2,3] };            // noches de turno
 const KETO = [0,4];                                  // lunes y viernes
-const RETINAL = { a:[2,5], b:[1,5] };                // la 2.ª noche solo desde la semana 7
-const NOTES = {
-  1:'Solo vitamina C. El retinal y la cafeína siguen cerrados.',
-  2:'Entra el retinal, una noche por semana. Antes, que la dermatóloga le dé el visto bueno y haya visto las manchas.',
-  3:'Entra la cafeína en el contorno de ojos. El retinal sigue a una noche por semana.',
-  4:'Si no hay rojez ni descamación, retinal dos noches por semana. Si la hay, quédate en una.'
-};
+const RETINAL = { a:2, b:1 };                        // miércoles / martes, en día libre
 const store = { get(k,d){ try { return localStorage.getItem('skinsebo.'+k) || d; } catch(e){ return d; } },
                 set(k,v){ try { localStorage.setItem('skinsebo.'+k, v); } catch(e){} } };
-const state = { phase:store.get('phase','estable'), step:+store.get('step','1'), week:store.get('week','a') };
+const state = { phase:store.get('phase','estable'), week:store.get('week','a') };
 if (!document.querySelector('[data-phase="'+state.phase+'"]')) state.phase = 'estable';
-if (!NOTES[state.step]) state.step = 1;
 if (!WORK[state.week]) state.week = 'a';
 
 const li = a => a.map(x => '<li>'+x+'</li>').join('');
-const isNew = n => state.step === n ? ' <span class="new">nuevo</span>' : '';
 
-function retinalNights() {
-  if (state.step < 2) return [];
-  return state.step < 4 ? RETINAL[state.week].slice(0,1) : RETINAL[state.week];
-}
 function render() {
   document.querySelectorAll('[data-phase]').forEach(b => {
     const on = b.dataset.phase === state.phase;
     b.setAttribute('aria-pressed', on);
     document.getElementById(b.dataset.phase).hidden = !on;
   });
-  document.querySelectorAll('[data-step]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.step === state.step));
   document.querySelectorAll('[data-week]').forEach(b => b.setAttribute('aria-pressed', b.dataset.week === state.week));
-  document.getElementById('stepnote').textContent = NOTES[state.step];
 
-  const m = ['Agua micelar, si llevas protector del día anterior', 'CeraVe', 'Vitamina C, en la cara' + isNew(1)];
-  if (state.step >= 3) m.push('Cafeína, en el contorno de ojos' + isNew(3));
-  if (state.step >= 2) m.push('Kelual, solo el día que por la noche toque retinal');
-  m.push('Protector solar SPF 50 (factor de protección solar), y repetir si estás en la calle');
-  document.getElementById('morning').innerHTML = li(m);
-
-  const ret = retinalNights();
+  document.getElementById('morning').innerHTML = li([
+    'Agua micelar, si llevas protector del día anterior', 'CeraVe', 'Vitamina C, en la cara', 'Cafeína, en el contorno de ojos',
+    'Kelual, solo el día que por la noche toque retinal',
+    'Protector solar SPF 50 (factor de protección solar), y repetir si estás en la calle']);
   document.getElementById('nights').innerHTML = DAYS.map((d,i) => {
     let cls = '', s;
-    if (ret.includes(i)) { cls = ' retinal'; s = ['CeraVe, y piel bien seca', '<b>Retinal</b>' + isNew(2), 'Esperar 10-15 minutos', 'Gel Zi-K. Esta noche, sin Kelual']; }
+    if (i === RETINAL[state.week]) { cls = ' retinal'; s = ['CeraVe, y piel bien seca', '<b>Retinal</b>', 'Esperar 10-15 minutos', 'Gel Zi-K. Esta noche, sin Kelual']; }
     else if (KETO.includes(i)) { cls = ' keto'; s = ['<b>Ketoconazol gel</b> en lugar de CeraVe: unos minutos y aclarar', 'Kelual']; }
     else s = ['CeraVe', 'Kelual'];
     const shift = WORK[state.week].includes(i) ? 'turno de noche: al volver' : 'libre';
@@ -200,10 +178,9 @@ function render() {
   }).join('');
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-phase],[data-step],[data-week]');
+  const b = e.target.closest('[data-phase],[data-week]');
   if (!b) return;
   if (b.dataset.phase) { state.phase = b.dataset.phase; store.set('phase', state.phase); }
-  if (b.dataset.step) { state.step = +b.dataset.step; store.set('step', state.step); }
   if (b.dataset.week) { state.week = b.dataset.week; store.set('week', state.week); }
   render();
 });
