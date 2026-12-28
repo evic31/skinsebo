@@ -3,209 +3,303 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Skincare · Rutina definitiva v3</title>
+<meta name="color-scheme" content="light">
+<title>Skincare · Rutina 28 dic 2026</title>
 <style>
-:root { --bg:#f5f3ef; --card:#fbfaf7; --ink:#242a30; --soft:#5a636c; --line:#dcdad4; --blue:#2c5f8a; --green:#4a7c59; --amber:#d4a017; --red:#a63d40; }
+:root { color-scheme:light; --bg:#e9f4f1; --card:#fff; --ink:#1b2f3a; --line:#c4dcd6; --teal:#0f766e; --sun:#fff2c4; --sunline:#e9bd3f; --moon:#e2e7fc; --moonline:#8797dd; --red:#b8323a; --rose:#fde8e6; --amber:#ffd257; --blue:#9fd0f5; }
 * { box-sizing:border-box; margin:0; padding:0; }
-body { background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
-.root { max-width:560px; margin:0 auto; padding:24px 16px 48px; }
-h1 { font-size:26px; line-height:1.2; margin-bottom:6px; }
-h2 { font-size:17px; margin:24px 0 10px; }
-.note { color:var(--soft); margin-bottom:16px; }
-button { font:inherit; color:inherit; cursor:pointer; }
-button:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
-.tabs { display:flex; flex-direction:column; gap:8px; }
-.tab { padding:12px 16px; border-radius:10px; border:1px solid var(--line); background:var(--card); text-align:left; }
-.tab b { display:block; }
-.tab span { font-size:14px; color:var(--soft); }
-.tab[aria-pressed=true] { background:var(--ink); border-color:var(--ink); color:#fff; }
-.tab[aria-pressed=true] span { color:#d5d9dd; }
-.seg { display:flex; border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-bottom:10px; background:var(--card); }
-.seg button { flex:1; min-height:44px; padding:8px 4px; border:0; border-right:1px solid var(--line); background:none; font-size:14px; }
-.seg button:last-child { border-right:0; }
-.seg button[aria-pressed=true] { background:var(--ink); color:#fff; }
-.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-bottom:10px; }
-.card h3 { font-size:15px; margin-bottom:6px; display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; }
-.card h3 small { font-size:14px; font-weight:400; color:var(--soft); }
-.card ol, .card ul { padding-left:20px; }
-.card li { padding:3px 0; }
-.night { border-left:4px solid var(--line); }
-.night.retinal { border-left-color:var(--amber); }
-.night.keto { border-left-color:var(--blue); }
-.new { font-size:13px; font-weight:600; color:var(--green); }
-.box { border-radius:10px; padding:12px 16px; margin-top:10px; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--blue); }
-.box.stop { border-left-color:var(--red); }
-table { width:100%; border-collapse:collapse; }
-td { padding:8px 0; border-bottom:1px solid var(--line); vertical-align:top; }
-tr:last-child td { border-bottom:0; }
-td:last-child { text-align:right; white-space:nowrap; padding-left:12px; }
-td small { display:block; font-size:14px; color:var(--soft); }
-a { color:var(--blue); }
+body { background:var(--bg); color:var(--ink); font:16px/1.4 ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; text-align:center; }
+.root { max-width:940px; margin:0 auto; padding:22px 14px 56px; }
+h1 { font-size:30px; line-height:1.15; margin-bottom:16px; }
+h2 { font-size:21px; line-height:1.2; margin:32px 0 12px; text-wrap:balance; }
+p, small, .cap { text-wrap:balance; }
+svg { display:block; margin:0 auto; }
+button { font:inherit; color:inherit; cursor:pointer; background:var(--card); border:2px solid var(--line); border-radius:16px; }
+button:focus-visible, a:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
+button[aria-pressed=true] { border-color:var(--teal); box-shadow:0 0 0 2px var(--teal); font-weight:700; }
 [hidden] { display:none !important; }
+
+.tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; max-width:560px; margin:0 auto; }
+.tab { padding:8px 2px 9px; }
+.tab svg { width:58px; height:58px; margin-bottom:4px; }
+.lead { margin:18px auto 0; max-width:560px; font-size:17px; }
+.lead b { display:block; font-size:21px; }
+
+.pick { display:grid; gap:8px; max-width:560px; margin:0 auto; }
+.pick.c3 { grid-template-columns:repeat(3,1fr); }
+.pick.c2 { grid-template-columns:repeat(2,1fr); }
+.pick button { padding:10px 2px; min-height:46px; }
+.pick .bs { display:flex; justify-content:center; gap:3px; margin-bottom:5px; }
+.pick .bs svg { margin:0; }
+
+.days { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; max-width:620px; margin:10px auto 0; }
+.days button { position:relative; padding:6px 0 8px; border-radius:13px; }
+.days b { display:block; font-size:17px; }
+.days .retinal { background:var(--amber); }
+.days .keto { background:var(--blue); }
+.days .mk { height:22px; display:flex; justify-content:center; align-items:center; margin-bottom:3px; }
+.days .row { display:block; height:44px; margin-top:6px; }
+.legend { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 16px; margin-top:12px; font-size:15px; }
+.legend span { display:inline-flex; align-items:center; gap:6px; }
+.legend i { width:16px; height:16px; border-radius:5px; border:2px solid var(--line); background:#fff; }
+
+.duo { display:grid; gap:16px; margin-top:20px; }
+.panel { border-radius:24px; padding:16px 10px 18px; }
+.panel.am { background:var(--sun); --plank:var(--sunline); }
+.panel.pm { background:var(--moon); --plank:var(--moonline); }
+.panel h3 { font-size:22px; display:flex; justify-content:center; align-items:center; gap:9px; }
+.panel h3 svg { margin:0; }
+.panel > p { font-size:16px; margin-top:2px; }
+.shelf { list-style:none; display:flex; flex-wrap:wrap; justify-content:center; row-gap:16px; margin-top:16px; }
+.shelf li { flex:1 0 33.33%; min-width:0; }
+.shelf li.wide, .shelf.half li { flex-basis:50%; }
+.stand { height:112px; display:flex; justify-content:center; align-items:flex-end; gap:3px; border-bottom:9px solid var(--plank); }
+.stand svg { margin:0; }
+.or { align-self:center; font-weight:700; }
+.num { display:grid; place-items:center; width:26px; height:26px; margin:-17px auto 3px; position:relative; border-radius:50%; background:var(--ink); color:#fff; font-weight:700; font-size:15px; }
+.cap { padding:0 5px; font-size:15px; line-height:1.3; }
+.cap b { display:block; font-size:16px; line-height:1.2; }
+
+.grid { display:grid; gap:12px; }
+.tip { background:var(--card); border-radius:20px; padding:16px 14px; display:flex; flex-direction:column; align-items:center; }
+.tip svg { margin-bottom:9px; }
+.tip b { font-size:17px; }
+.tip.bad { background:var(--rose); }
+.tip .do { margin-top:9px; font-weight:700; color:var(--red); }
+.no { background:var(--rose); border-radius:22px; padding:16px 8px; margin-top:16px; }
+.no h3 { color:var(--red); font-size:20px; margin-bottom:12px; }
+.no ul { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); }
+.no li { font-size:15px; line-height:1.2; }
+.x { position:relative; width:max-content; margin:0 auto 7px; }
+.x::after { content:''; position:absolute; left:50%; top:-3px; bottom:-3px; width:5px; margin-left:-2px; border-radius:3px; background:var(--red); transform:rotate(38deg); }
+
+.pair { display:flex; gap:10px; }
+.until { margin-top:14px; font-weight:700; }
+.asks { display:grid; gap:12px; margin-top:20px; }
+.ask { display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:16px 14px; border-radius:20px; font-size:17px; font-weight:400 !important; text-wrap:balance; }
+.ask .art { height:104px; display:flex; align-items:center; gap:6px; margin-bottom:10px; }
+.ask .tick { width:34px; height:34px; border:3px solid var(--line); border-radius:50%; margin-top:12px; display:grid; place-items:center; font-size:20px; font-weight:700; color:#fff; }
+.ask[aria-pressed=true] .tick { background:var(--teal); border-color:var(--teal); }
+
+.shop { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+.prod { background:var(--card); border-radius:20px; padding:16px 10px 14px; display:flex; flex-direction:column; align-items:center; font-size:15px; }
+.prod b { font-size:16px; line-height:1.2; margin:9px 0 3px; }
+.prod p { flex:1; }
+.price { font-size:21px; font-weight:700; margin-top:8px; font-variant-numeric:tabular-nums; }
+.prod a { color:var(--teal); font-weight:700; padding:7px 10px 2px; }
+.total { background:var(--sun); border-radius:20px; padding:14px; margin-top:12px; font-size:16px; text-wrap:balance; }
+.total b { display:block; font-size:29px; }
+
+@media (min-width:760px) {
+  .duo { grid-template-columns:1fr 1fr; }
+  .grid { grid-template-columns:repeat(6,1fr); }
+  .grid .tip { grid-column:span 2; }
+  .grid .tip.half { grid-column:span 3; }
+  .shop { grid-template-columns:repeat(4,1fr); }
+  .asks { grid-template-columns:1fr 1fr; }
+}
 </style>
 </head>
 <body>
 <div class="root">
-  <h1>Tu rutina definitiva</h1>
-  <p class="note">Elige la fase en la que estás. «Antes de dormir» es cuando te acuestas, aunque sea por la mañana al salir del turno.</p>
+  <h1>Mi rutina de skincare</h1>
+  <div class="tabs" id="tabs"></div>
+  <p class="lead" id="lead"></p>
 
-  <div class="tabs" id="tabs">
-    <button class="tab" data-phase="brote"><b>Fase 1 · Brote activo</b><span>6 días, con Celestoderm y sin activos</span></button>
-    <button class="tab" data-phase="recuperacion"><b>Fase 2 · Después del brote</b><span>Dos semanas tranquilas antes de volver a los activos</span></button>
-    <button class="tab" data-phase="estable"><b>Fase 3 · Piel estable</b><span>Vitamina C, retinal y cafeína, uno cada vez</span></button>
-    <button class="tab" data-phase="compra"><b>Compra</b><span>Productos, tienda y precio</span></button>
-  </div>
-
-  <!-- FASE 1 -->
-  <section id="brote" hidden>
-    <h2>Días 1 a 3</h2>
-    <div class="card"><h3>Al levantarte</h3><ol>
-      <li>Agua micelar, si llevas protector del día anterior</li>
-      <li>Limpiador CeraVe, o ketoconazol gel si toca ese día</li>
-      <li>Celestoderm crema (primera del día)</li>
-      <li>Protector solar SPF 50 (factor de protección solar)</li>
-    </ol></div>
-    <div class="card"><h3>Antes de dormir</h3><ol>
-      <li>Agua micelar</li>
-      <li>CeraVe, o ketoconazol gel si toca y no lo usaste al levantarte</li>
-      <li>Celestoderm crema (segunda del día)</li>
-      <li>Kelual emulsión</li>
-    </ol></div>
-    <h2>Días 4 a 6</h2>
-    <div class="card"><h3>Al levantarte</h3><ol>
-      <li>Agua micelar, si llevas protector del día anterior</li>
-      <li>CeraVe, o ketoconazol gel si toca</li>
-      <li>Protector solar SPF 50</li>
-    </ol></div>
-    <div class="card"><h3>Antes de dormir</h3><ol>
-      <li>Agua micelar</li>
-      <li>CeraVe, o ketoconazol gel si toca y no lo usaste al levantarte</li>
-      <li>Celestoderm crema (una vez al día)</li>
-      <li>Kelual emulsión</li>
-    </ol></div>
-    <div class="box stop"><b>Durante el brote, nada de</b> retinal, vitamina C, BHA (ácido salicílico) ni tónico glicólico.</div>
-    <div class="box"><b>Ketoconazol gel:</b> 2 días por semana. Se aplica, se deja unos minutos y se aclara.</div>
-    <div class="box"><b>Celestoderm:</b> solo en brote y los días pautados. Nunca en el contorno de ojos ni para las ojeras.</div>
-  </section>
-
-  <!-- FASE 2 -->
-  <section id="recuperacion" hidden>
-    <p class="note" style="margin-top:20px">Celestoderm terminado. Quédate aquí hasta que la piel lleve un par de semanas tranquila.</p>
-    <div class="card"><h3>Al levantarte</h3><ol>
-      <li>Agua micelar, si llevas protector del día anterior</li>
-      <li>CeraVe</li>
-      <li>Protector solar SPF 50</li>
-    </ol></div>
-    <div class="card"><h3>Antes de dormir</h3><ol>
-      <li>CeraVe, o ketoconazol gel los 2 días de la semana que toca</li>
-      <li>Kelual emulsión</li>
-    </ol></div>
-    <div class="box"><b>Kelual sigue todas las noches</b>, también cuando la piel esté bien: es tu preventivo.</div>
-    <div class="box"><b>Para pasar a la fase 3:</b> sin rojez ni escamas. Empieza otra vez por la vitamina C y después el retinal, desde una noche.</div>
-  </section>
-
-  <!-- FASE 3 -->
+  <!-- ESTABLE -->
   <section id="estable" hidden>
-    <h2>¿En qué semana del plan estás?</h2>
-    <div class="seg" id="steps">
-      <button data-step="1">1 y 2</button><button data-step="2">3 y 4</button><button data-step="3">5 y 6</button><button data-step="4">7 o más</button>
-    </div>
-    <p class="note" id="stepnote"></p>
-
-    <div class="card"><h3>Al levantarte <small>todos los días</small></h3><ol id="morning"></ol></div>
-
-    <h2>Antes de dormir</h2>
-    <div class="seg" id="weeks">
-      <button data-week="a">Semana A</button><button data-week="b">Semana B</button>
-    </div>
-    <div id="nights"></div>
+    <h2>¿Qué día es?</h2>
+    <div class="pick c3" id="weeks"></div>
+    <div class="days" id="days"></div>
+    <div class="legend" id="legend"></div>
+    <div class="duo" id="r-estable"></div>
 
     <h2>Si algo va mal</h2>
-    <div class="box stop"><b>Tirantez o descamación fina</b> donde pusiste el retinal: es irritación. Espacia las noches. Si la rojez dura más de dos días, para.</div>
-    <div class="box stop"><b>Escamas grasas y rojez</b> en nariz, cejas o barba: puede ser un brote. Para el retinal y la vitamina C, y pasa a la fase 1.</div>
-    <div class="box"><b>El retinal,</b> lejos de párpados y contorno de ojos, y nunca la misma noche que el ketoconazol.</div>
-    <div class="box"><b>En pausa:</b> retinol, BHA (ácido salicílico) y tónico glicólico. Con el retinal serían demasiada exfoliación.</div>
-    <div class="box"><b>Manchas:</b> una foto al mes con la misma luz. Se valora a los 4-6 meses; el retinal las atenúa, no suele borrarlas.</div>
+    <div class="grid">
+      <div class="tip bad half"><i data-f="dry"></i><b>Tirantez o descamación fina</b><p>Donde pusiste el retinal: es irritación.</p><p class="do">Espacia las noches. Si la rojez dura más de dos días, para.</p></div>
+      <div class="tip bad half"><i data-f="flare"></i><b>Escamas grasas y rojez</b><p>En nariz, cejas o barba: puede ser un brote.</p><p class="do">Deja el retinal y la vitamina C, y sigue la pauta de brote.</p></div>
+    </div>
+    <h2>Ten en cuenta</h2>
+    <div class="grid">
+      <div class="tip half"><div class="pair"><i data-b="retinal"></i><i data-b="retinal"></i></div><b>¿Una segunda noche de retinal?</b><p>Si al cabo de un mes lo toleras bien y quieres más efecto, puedes valorarla. Nunca la misma que el ketoconazol.</p></div>
+      <div class="tip half"><i data-pause></i><b>En pausa</b><p>Retinol, BHA (ácido salicílico) y tónico glicólico: junto con el retinal exfoliarían demasiado.</p></div>
+    </div>
+  </section>
+
+  <!-- BROTE -->
+  <section id="brote" hidden>
+    <h2>¿En qué día del brote estás?</h2>
+    <div class="pick c2" id="parts"></div>
+    <div class="duo" id="r-brote"></div>
+    <div class="no"><h3>Durante el brote, nada de esto</h3><ul id="forbidden"></ul><p class="until">Retinal y vitamina C, hasta llevar un par de semanas con la piel tranquila.</p></div>
+    <h2>Ten en cuenta</h2>
+    <div class="tip"><i data-b="celes"></i><b>Celestoderm</b><p>Nunca en el contorno de ojos.</p></div>
   </section>
 
   <!-- COMPRA -->
   <section id="compra" hidden>
     <h2>Lo nuevo</h2>
-    <div class="card"><table>
-      <tr><td><a href="https://www.revoxb77.com/es/products/just-vitamin-c-20">Revox Just Vitamin C 20 %</a><small>Manchas. Clarel o revoxb77.com</small></td><td>6,49 €</td></tr>
-      <tr><td><a href="https://www.revoxb77.com/es/products/retinal-0-2">Revox Just Retinal 0,2 %</a><small>Manchas y arrugas. No es el «Retinal Serum», que lleva 0,06 %</small></td><td>7,99 €</td></tr>
-      <tr><td><a href="https://www.revoxb77.com/es/products/just-caffeine-5">Revox Just Caffeine 5 %</a><small>Ojeras. Clarel o revoxb77.com</small></td><td>6,49 €</td></tr>
-      <tr><td>Transparent Lab Zi-K Cica Repairing Gel<small>Encima del retinal. El gel, no el bálsamo. nichebeautylab.com</small></td><td>14,95 €</td></tr>
-      <tr><td><b>Total</b><small>Sin envíos. Precios del 23 de diciembre de 2026</small></td><td><b>35,92 €</b></td></tr>
-    </table></div>
-    <h2>Lo que ya tienes</h2>
-    <div class="card"><ul><li>Limpiador CeraVe</li><li>Kelual emulsión</li><li>Ketoconazol gel</li><li>La Roche-Posay Anthelios UVmune 400 Oil Control</li></ul></div>
-    <h2>Plan B</h2>
-    <div class="card"><ul>
-      <li><b>Theramid Even In</b> (29,95 €): si a los 4-6 meses las manchas no bajan, en lugar de la vitamina C.</li>
-      <li><b>Raya Contorno Ojeras Oscuras</b> (54 €): si la cafeína se queda corta.</li>
-    </ul></div>
+    <div class="shop">
+      <div class="prod"><i data-b="vitc"></i><b>Revox Just Vitamin C 20 %</b><p>Clarel o revoxb77.com</p><span class="price">6,49 €</span><a href="https://www.revoxb77.com/es/products/just-vitamin-c-20">Ver</a></div>
+      <div class="prod"><i data-b="retinal"></i><b>Revox Just Retinal 0,2 %</b><p>revoxb77.com. No es el «Retinal Serum», que lleva 0,06 %</p><span class="price">7,99 €</span><a href="https://www.revoxb77.com/es/products/retinal-0-2">Ver</a></div>
+      <div class="prod"><i data-b="cafe"></i><b>Revox Just Caffeine 5 %</b><p>Clarel o revoxb77.com</p><span class="price">6,49 €</span><a href="https://www.revoxb77.com/es/products/just-caffeine-5">Ver</a></div>
+      <div class="prod"><i data-b="zik"></i><b>Transparent Lab Zi-K Cica Repairing Gel</b><p>nichebeautylab.com. El gel, no el bálsamo</p><span class="price">14,95 €</span></div>
+    </div>
+    <div class="total"><b>35,92 €</b>Total sin envíos. Precios del 23 de diciembre de 2026</div>
+  </section>
+
+  <!-- DERMATÓLOGA -->
+  <section id="derma" hidden>
+    <div class="asks" id="asks"></div>
   </section>
 </div>
 
 <script>
-const DAYS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
-const WORK = { a:[0,1,4,5,6], b:[2,3] };            // noches de turno
-const KETO = [0,4];                                  // lunes y viernes
-const RETINAL = { a:[2,5], b:[1,5] };                // la 2.ª noche solo desde la semana 7
-const NOTES = {
-  1:'Solo vitamina C. El retinal y la cafeína siguen cerrados.',
-  2:'Entra el retinal, una noche por semana. Antes, que la dermatóloga le dé el visto bueno y haya visto las manchas.',
-  3:'Entra la cafeína en el contorno de ojos. El retinal sigue a una noche por semana.',
-  4:'Si no hay rojez ni descamación, retinal dos noches por semana. Si la hay, quédate en una.'
+/* ---------- Dibujos ---------- */
+// s: forma · c: color · k: tapón · l: texto de la etiqueta
+const P = {
+  micelar:{n:'Agua micelar', s:'bottle', c:'#f7bccb', k:'#e0678a'},
+  cerave: {n:'CeraVe',       s:'pump',   c:'#ffffff', k:'#2f7fc1', band:'#2f7fc1'},
+  keto:   {n:'Ketoconazol gel', s:'tube', c:'#4aa3e0', k:'#1f5f94', l:'KET'},
+  celes:  {n:'Celestoderm',  s:'tube',   c:'#ffffff', k:'#c23b43', band:'#c23b43'},
+  kelual: {n:'Kelual emulsión', s:'tube', c:'#7cc9b4', k:'#ffffff', band:'#ffffff'},
+  vitc:   {n:'Vitamina C',   s:'drop',   c:'#ff9838', k:'#1b2f3a', l:'C'},
+  retinal:{n:'Retinal',      s:'drop',   c:'#ffcb2e', k:'#1b2f3a', l:'R'},
+  cafe:   {n:'Cafeína',      s:'drop',   c:'#9a6643', k:'#1b2f3a', l:'CAF'},
+  zik:    {n:'Gel Zi-K',     s:'tube',   c:'#a5d66b', k:'#4a7c2b', l:'Zi-K'},
+  spf:    {n:'Protector solar SPF 50', s:'flat', c:'#ffffff', k:'#f58220', l:'50'},
+  bha:    {n:'BHA (ácido salicílico)', s:'bottle', c:'#c9b6ea', k:'#7756b3', l:'BHA'},
+  glico:  {n:'Tónico glicólico', s:'bottle', c:'#f3cf9f', k:'#b9823c'}
 };
+const INK = 'stroke="#1b2f3a" stroke-width="2.4" stroke-linejoin="round"';
+function bottle(id, h) {
+  const p = P[id], f = 'fill="'+p.c+'" '+INK, k = 'fill="'+p.k+'" '+INK;
+  const shapes = {
+    pump:  '<path d="M28 38V22h8v16" '+k+'/><path d="M10 14h32a4 4 0 0 1 4 4v6H18v-3h-8z" '+k+'/><rect x="11" y="36" width="42" height="62" rx="9" '+f+'/>',
+    bottle:'<rect x="22" y="8" width="20" height="20" rx="4" '+k+'/><path d="M13 42q0-15 15-15h8q15 0 15 15v47q0 9-9 9H22q-9 0-9-9z" '+f+'/>',
+    tube:  '<rect x="20" y="82" width="24" height="16" rx="3" '+k+'/><path d="M10 14h44l-7 68H17z" '+f+'/><rect x="8" y="6" width="48" height="9" rx="2" '+f+'/>',
+    drop:  '<rect x="25" y="5" width="14" height="26" rx="7" '+k+'/><rect x="21" y="29" width="22" height="13" rx="2" '+k+'/><path d="M13 55q0-13 13-13h12q13 0 13 13v35q0 8-8 8H21q-8 0-8-8z" '+f+'/>',
+    flat:  '<rect x="17" y="8" width="30" height="24" rx="6" '+k+'/><rect x="10" y="29" width="44" height="69" rx="15" '+f+'/>'
+  };
+  const y = {pump:67, bottle:64, tube:46, drop:71, flat:64}[p.s];
+  let deco = '';
+  if (p.l) deco = '<rect x="'+(p.s==='tube'?17:16)+'" y="'+(y-11)+'" width="'+(p.s==='tube'?30:32)+'" height="22" rx="4" fill="#fff"/><text x="32" y="'+(y+(p.l.length>2?4.5:7))+'" text-anchor="middle" font-size="'+(p.l.length>2?12:20)+'" font-weight="800" fill="#1b2f3a">'+p.l+'</text>';
+  else if (p.band) deco = '<rect x="19" y="'+(y-9)+'" width="26" height="7" rx="3.5" fill="'+p.band+'"/><rect x="23" y="'+(y+3)+'" width="18" height="5" rx="2.5" fill="'+p.band+'"/>';
+  else deco = '<path d="M32 '+(y-13)+'q12 15 0 22q-12-7 0-22z" fill="#fff"/>';
+  return '<svg viewBox="0 0 64 100" width="'+(h*.64)+'" height="'+h+'" aria-hidden="true">'+shapes[p.s]+deco+'</svg>';
+}
+// kind: flare = nariz, cejas y barba · soft = casi curado · ok = limpia · dry = mejillas
+function face(kind, s) {
+  const r = (x,y,a,b,o) => '<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="#e2434b" opacity="'+o+'"/>';
+  const seb = o => r(35,41,10,5,o)+r(65,41,10,5,o)+r(50,57,8,10,o)+r(50,85,17,6,o);
+  const marks = {spot:'', veins:r(28,65,11,9,.2)+r(72,65,11,9,.2), flare:seb(.72), soft:seb(.22), ok:'', dry:r(28,64,9,8,.45)+r(72,64,9,8,.45)+'<path d="M23 61l4 3M29 66l4 3M67 64l4-3M73 69l4-3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'}[kind];
+  const extra = {spot:'<ellipse cx="66" cy="61" rx="6" ry="4.5" fill="#8a5530"/><circle cx="30" cy="67" r="2.5" fill="#b98258"/>', veins:'<path d="M22 62l7 3 5-4M29 65l1 7M78 62l-7 3-5-4M71 65l-1 7M29 65l6 4M71 65l-6 4" fill="none" stroke="#cf2f3a" stroke-width="2" stroke-linecap="round"/>'}[kind] || '';
+  const mouth = {flare:'M40 77q10-8 20 0', soft:'M41 74h18', ok:'M38 71q12 12 24 0', dry:'M41 76q9-5 18 0'}[kind] || 'M41 75h18';
+  const spark = kind==='ok' ? '<path d="M89 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffcb2e" '+INK+'/>' : '';
+  return '<svg viewBox="0 0 104 100" width="'+s+'" height="'+s+'" aria-hidden="true"><path d="M17 46q0-36 33-36t33 36v14q0 36-33 36T17 60z" fill="#f8d3b4" '+INK+'/>'+marks+extra+
+    '<path d="M15 46Q11 4 50 4t35 42q-7-6-9-19-26 6-44-3-6 16-17 22z" fill="#5a3d2b" '+INK+'/><path d="M28 41q7-4 13 0M59 41q6-4 13 0" fill="none" stroke="#5a3d2b" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="51" r="3.4" fill="#1b2f3a"/><circle cx="65" cy="51" r="3.4" fill="#1b2f3a"/><path d="M50 52l-4 11h6" fill="none" '+INK+' stroke-linecap="round"/><path d="'+mouth+'" fill="none" stroke="#1b2f3a" stroke-width="3" stroke-linecap="round"/>'+spark+'</svg>';
+}
+const SUN = s => '<svg viewBox="0 0 40 40" width="'+s+'" height="'+s+'" aria-hidden="true"><path d="M20 2v6M20 32v6M2 20h6M32 20h6M7 7l4.5 4.5M28.500 28.500L33 33M33 7l-4.500 4.500M11.500 28.500L7 33" stroke="#e09a00" stroke-width="3.500" stroke-linecap="round"/><circle cx="20" cy="20" r="9" fill="#ffcb2e" '+INK+'/></svg>';
+const MOON = s => '<svg viewBox="0 0 40 40" width="'+s+'" height="'+s+'" aria-hidden="true"><path d="M25 4A17 17 0 1 0 36 27 14 14 0 0 1 25 4z" fill="#8797dd" '+INK+'/></svg>';
+const BAG = s => '<svg viewBox="0 0 100 100" width="'+s+'" height="'+s+'" aria-hidden="true"><path d="M34 40V28a16 16 0 0 1 32 0v12" fill="none" stroke="#1b2f3a" stroke-width="5"/><path d="M17 34h66l6 60H11z" fill="#ff9838" stroke="#1b2f3a" stroke-width="3" stroke-linejoin="round"/><path d="M35 54q15 18 30 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>';
+const CLOCK = h => '<svg viewBox="0 0 64 64" width="'+h+'" height="'+h+'" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#fff" '+INK+'/><path d="M32 32V4a28 28 0 0 1 24 42z" fill="#ffcb2e"/><circle cx="32" cy="32" r="28" fill="none" '+INK+'/><path d="M32 14v18l12 8" fill="none" stroke="#1b2f3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const DOC = s => '<svg viewBox="0 0 100 100" width="'+s+'" height="'+s+'" aria-hidden="true"><rect x="18" y="14" width="64" height="80" rx="9" fill="#9fd0f5" '+INK+'/><rect x="27" y="26" width="46" height="59" rx="4" fill="#fff"/><rect x="35" y="6" width="30" height="16" rx="5" fill="#ffcb2e" '+INK+'/><path d="M50 38v32M34 54h32" stroke="#b8323a" stroke-width="9" stroke-linecap="round"/></svg>';
+const crossed = (id,h) => '<div class="x">'+bottle(id,h)+'</div>';
+
+/* ---------- Datos ---------- */
+const DAYS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const SHORT = ['L','M','X','J','V','S','D'];
+const WORK = { a:[0,1,4,5,6], b:[2,3], t:[] };      // noches de turno (t = turno de tarde)
+const KETO = [0,4];                                  // lunes y viernes
+const RETINAL = { a:[2], b:[1], t:[2] };                 // una noche por semana
+const PHASES = {
+  estable:['Estable', 'Piel estable, sin brote', 'Actualizada el 28 de diciembre de 2026', face('ok',58)],
+  brote:  ['Brote',   'Si hay brote', '6 días, con Celestoderm', face('flare',58)],
+  compra: ['Compra',  'Compra', 'Productos, tienda y precio', BAG(58)],
+  derma:  ['Derma',   'Preguntar a la dermatóloga', 'Antes de abrir el retinal', DOC(58)]
+};
+const ASKS = [
+  [bottle('retinal',96), '¿Puedo usar retinal al 0,2 % una noche por semana, sin Kelual esa noche?'],
+  [face('spot',104), '¿Las manchas son solares? Que mire la más marcada, bajo un ojo.'],
+  [face('veins',104), '¿Hay algo de rosácea, por las arañitas?'],
+  [bottle('keto',96)+bottle('keto',96), '¿Sigo con el ketoconazol dos veces por semana de forma fija?']
+];
+
 const store = { get(k,d){ try { return localStorage.getItem('skinsebo.'+k) || d; } catch(e){ return d; } },
                 set(k,v){ try { localStorage.setItem('skinsebo.'+k, v); } catch(e){} } };
-const state = { phase:store.get('phase','estable'), step:+store.get('step','1'), week:store.get('week','a') };
-if (!document.querySelector('[data-phase="'+state.phase+'"]')) state.phase = 'estable';
-if (!NOTES[state.step]) state.step = 1;
+const state = { phase:store.get('phase','estable'), week:store.get('week','a'), part:store.get('part','1'), asked:store.get('asked','').split(',').filter(Boolean), day:(new Date().getDay()+6)%7 };
+if (!PHASES[state.phase]) state.phase = 'estable';
 if (!WORK[state.week]) state.week = 'a';
+if (state.part !== '2') state.part = '1';
 
-const li = a => a.map(x => '<li>'+x+'</li>').join('');
-const isNew = n => state.step === n ? ' <span class="new">nuevo</span>' : '';
-
-function retinalNights() {
-  if (state.step < 2) return [];
-  return state.step < 4 ? RETINAL[state.week].slice(0,1) : RETINAL[state.week];
+/* ---------- Pintar ---------- */
+const $ = id => document.getElementById(id);
+// paso: [producto(s), detalle, nombre alternativo, nuevo]
+function item([ids, det, name], i) {
+  ids = [].concat(ids);
+  const art = ids.map(x => x === 'wait' ? CLOCK(64) : bottle(x,100)).join('<span class="or">o</span>');
+  return '<li'+(ids.length>1?' class="wide"':'')+'><div class="stand">'+art+'</div><span class="num">'+(i+1)+'</span><div class="cap"><b>'+(name || P[ids[0]].n)+'</b>'+(det||'')+'</div></li>';
 }
+const panel = (am, sub, steps) => '<div class="panel '+(am?'am':'pm')+'"><h3>'+(am?SUN(34)+'Al levantarte':MOON(30)+'Antes de dormir')+'</h3><p>'+sub+'</p><ol class="shelf'+(steps.length===4?' half':'')+'">'+steps.map(item).join('')+'</ol></div>';
+const MIC = ['micelar','Si llevas protector del día anterior'];
+const BED = 'Cuando te acuestas, aunque sea por la mañana';
+
+const btn = (k, v, on, html, cls='') => '<button data-'+k+'="'+v+'" aria-pressed="'+on+'" class="'+cls+'">'+html+'</button>';
+
 function render() {
-  document.querySelectorAll('[data-phase]').forEach(b => {
-    const on = b.dataset.phase === state.phase;
-    b.setAttribute('aria-pressed', on);
-    document.getElementById(b.dataset.phase).hidden = !on;
-  });
-  document.querySelectorAll('[data-step]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.step === state.step));
-  document.querySelectorAll('[data-week]').forEach(b => b.setAttribute('aria-pressed', b.dataset.week === state.week));
-  document.getElementById('stepnote').textContent = NOTES[state.step];
+  $('tabs').innerHTML = Object.entries(PHASES).map(([k,p]) => btn('phase', k, k===state.phase, p[3]+p[0], 'tab')).join('');
+  Object.keys(PHASES).forEach(k => $(k).hidden = k !== state.phase);
+  $('lead').innerHTML = '<b>'+PHASES[state.phase][1]+'</b>'+PHASES[state.phase][2];
 
-  const m = ['Agua micelar, si llevas protector del día anterior', 'CeraVe', 'Vitamina C, en la cara' + isNew(1)];
-  if (state.step >= 3) m.push('Cafeína, en el contorno de ojos' + isNew(3));
-  if (state.step >= 2) m.push('Kelual, solo el día que por la noche toque retinal');
-  m.push('Protector solar SPF 50 (factor de protección solar), y repetir si estás en la calle');
-  document.getElementById('morning').innerHTML = li(m);
+  // Brote
+  $('parts').innerHTML = btn('part','1',state.part==='1','<span class="bs">'+bottle('celes',54)+bottle('celes',54)+'</span>Días 1 a 3<br>2 al día')
+                       + btn('part','2',state.part==='2','<span class="bs">'+bottle('celes',54)+'</span>Días 4 a 6<br>1 al día');
+  const first = state.part === '1', SPF = ['spf','Factor de protección solar. Repetir si estás en la calle'];
+  const am = [MIC, ['cerave']];
+  if (first) am.push(['celes','Primera del día']);
+  am.push(SPF);
+  $('r-brote').innerHTML = panel(true,'Todos los días',am) + panel(false,BED,[
+    [['cerave','keto'],'Ketoconazol los días que toque','CeraVe o ketoconazol gel'],
+    ['celes', first ? 'Segunda del día' : 'Una vez al día'], ['kelual']]);
 
-  const ret = retinalNights();
-  document.getElementById('nights').innerHTML = DAYS.map((d,i) => {
-    let cls = '', s;
-    if (ret.includes(i)) { cls = ' retinal'; s = ['CeraVe, y piel bien seca', '<b>Retinal</b>' + isNew(2), 'Esperar 10-15 minutos', 'Gel Zi-K. Esta noche, sin Kelual']; }
-    else if (KETO.includes(i)) { cls = ' keto'; s = ['<b>Ketoconazol gel</b> en lugar de CeraVe: unos minutos y aclarar', 'Kelual']; }
-    else s = ['CeraVe', 'Kelual'];
-    const shift = WORK[state.week].includes(i) ? 'turno de noche: al volver' : 'libre';
-    return '<div class="card night'+cls+'"><h3>'+d+' <small>'+shift+'</small></h3><ol>'+li(s)+'</ol></div>';
-  }).join('');
+  // Estable
+  const wk = state.week, d = state.day, kind = i => RETINAL[wk].includes(i) ? 'retinal' : KETO.includes(i) ? 'keto' : '';
+  $('weeks').innerHTML = btn('week','a',wk==='a','<b>Semana A</b><br>Libras X y J') + btn('week','b',wk==='b','<b>Semana B</b><br>Trabajas X y J') + btn('week','t',wk==='t','<b>Tarde</b><br>Todas igual');
+  $('days').innerHTML = DAYS.map((n,i) => '<button data-day="'+i+'" aria-pressed="'+(i===d)+'" class="'+kind(i)+'" aria-label="'+n+(wk==='t'?'':WORK[wk].includes(i)?', turno de noche':', libre')+'"><b>'+SHORT[i]+'</b><span class="mk">'+(WORK[wk].includes(i)?MOON(19):'')+'</span>'+'<span class="row">'+bottle(kind(i)==='keto'?'keto':'cerave',44)+'</span><span class="row">'+(kind(i)==='retinal'?bottle('retinal',44):'')+'</span><span class="row">'+bottle(kind(i)==='retinal'?'zik':'kelual',44)+'</span></button>').join('');
+  $('legend').innerHTML = '<span><i style="background:var(--amber)"></i>Retinal</span><span><i style="background:var(--blue)"></i>Ketoconazol</span><span><i></i>Normal</span>'+(wk==='t'?'':'<span>'+MOON(18)+'Turno de noche</span>');
+
+  const m = [MIC, ['cerave'], ['vitc','En la cara'], ['cafe','En el contorno de ojos']];
+  if (kind(d) === 'retinal') m.push(['kelual','Hoy sí, porque por la noche toca retinal']);
+  m.push(SPF);
+  const n = kind(d) === 'retinal' ? [['cerave','Y piel bien seca'],['retinal','Lejos de párpados y contorno de ojos'],['wait','10-15 minutos','Esperar'],['zik','Esta noche, sin Kelual']]
+    : kind(d) === 'keto' ? [['keto','En lugar de CeraVe: dejar unos minutos y aclarar'],['kelual']]
+    : [['cerave'],['kelual']];
+  const type = {retinal:'Noche de retinal', keto:'Noche de ketoconazol', '':'Noche normal'}[kind(d)];
+  $('r-estable').innerHTML = panel(true, DAYS[d], m) + panel(false, '<b>'+type+'</b><br>'+DAYS[d]+(wk==='t'?'':WORK[wk].includes(d)?' · turno de noche: al volver':' · libre'), n);
+
+  // Dermatóloga
+  $('asks').innerHTML = ASKS.map((a,i) => btn('ask', i, state.asked.includes(String(i)), '<span class="art">'+a[0]+'</span>'+a[1]+'<span class="tick">✓</span>', 'ask')).join('');
 }
+
+// Dibujos fijos
+document.querySelectorAll('[data-b]').forEach(e => e.outerHTML = bottle(e.dataset.b,96));
+document.querySelectorAll('[data-f]').forEach(e => e.outerHTML = face(e.dataset.f,104));
+document.querySelector('[data-pause]').outerHTML = '<div style="display:flex;gap:14px">'+crossed('bha',84)+crossed('glico',84)+'</div>';
+$('forbidden').innerHTML = ['retinal','vitc','bha','glico'].map(x => '<li>'+crossed(x,78)+P[x].n+'</li>').join('');
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-phase],[data-step],[data-week]');
+  const b = e.target.closest('button');
   if (!b) return;
-  if (b.dataset.phase) { state.phase = b.dataset.phase; store.set('phase', state.phase); }
-  if (b.dataset.step) { state.step = +b.dataset.step; store.set('step', state.step); }
-  if (b.dataset.week) { state.week = b.dataset.week; store.set('week', state.week); }
+  const [k, v] = Object.entries(b.dataset)[0];
+  if (k === 'ask') {
+    state.asked = state.asked.includes(v) ? state.asked.filter(x => x !== v) : [...state.asked, v];
+    store.set('asked', state.asked.join(','));
+  } else {
+    state[k] = k === 'day' ? +v : v;
+    if (k !== 'day') store.set(k, v);
+  }
   render();
+  const again = document.querySelector('[data-'+k+'="'+v+'"]');
+  if (again) again.focus({preventScroll:true});
 });
 render();
 </script>
