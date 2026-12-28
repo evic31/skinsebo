@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <title>Skincare · Rutina 28 dic 2026</title>
 <style>
-:root { color-scheme:light; --bg:#e9f4f1; --card:#fff; --ink:#1b2f3a; --line:#c4dcd6; --teal:#0f766e; --sun:#fff2c4; --sunline:#e9bd3f; --moon:#e2e7fc; --moonline:#8797dd; --red:#b8323a; --rose:#fde8e6; --amber:#ffd257; --blue:#9fd0f5; }
+:root { color-scheme:light; --bg:#e9f4f1; --card:#fff; --ink:#1b2f3a; --line:#c4dcd6; --teal:#0f766e; --sun:#fff2c4; --sunline:#e9bd3f; --moon:#e2e7fc; --moonline:#8797dd; --red:#b8323a; --rose:#fde8e6; --amber:#ffd257; --pink:#fbbfd6; }
 * { box-sizing:border-box; margin:0; padding:0; }
 body { background:var(--bg); color:var(--ink); font:16px/1.4 ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; text-align:center; }
 .root { max-width:940px; margin:0 auto; padding:22px 14px 56px; }
@@ -36,7 +36,7 @@ button[aria-pressed=true] { border-color:var(--teal); box-shadow:0 0 0 2px var(-
 .days button { position:relative; padding:6px 0 8px; border-radius:13px; }
 .days b { display:block; font-size:17px; }
 .days .retinal { background:var(--amber); }
-.days .keto { background:var(--blue); }
+.days .keto { background:var(--pink); }
 .days .mk { height:22px; display:flex; justify-content:center; align-items:center; margin-bottom:3px; }
 .days .row { display:block; height:44px; margin-top:6px; }
 .legend { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 16px; margin-top:12px; font-size:15px; }
@@ -122,7 +122,7 @@ button[aria-pressed=true] { border-color:var(--teal); box-shadow:0 0 0 2px var(-
     <h2>Ten en cuenta</h2>
     <div class="grid">
       <div class="tip half"><div class="pair"><i data-b="retinal"></i><i data-b="retinal"></i></div><b>¿Una segunda noche de retinal?</b><p>Si al cabo de un mes lo toleras bien y quieres más efecto, puedes valorarla. Nunca la misma que el ketoconazol.</p></div>
-      <div class="tip half"><i data-pause></i><b>En pausa</b><p>Retinol, BHA (ácido salicílico) y tónico glicólico: junto con el retinal exfoliarían demasiado.</p></div>
+      <div class="tip half"><i data-pause></i><b>En pausa</b><p>Retinol, BHA (ácido salicílico), tónico glicólico y discos de peeling: junto con el retinal exfoliarían demasiado.</p></div>
     </div>
   </section>
 
@@ -159,15 +159,15 @@ button[aria-pressed=true] { border-color:var(--teal); box-shadow:0 0 0 2px var(-
 // s: forma · c: color · k: tapón · l: texto de la etiqueta
 const P = {
   micelar:{n:'Agua micelar', s:'bottle', c:'#f7bccb', k:'#e0678a'},
-  cerave: {n:'CeraVe',       s:'pump',   c:'#ffffff', k:'#2f7fc1', band:'#2f7fc1'},
-  keto:   {n:'Ketoconazol gel', s:'tube', c:'#4aa3e0', k:'#1f5f94', l:'KET'},
+  cerave: {n:'CeraVe',       s:'pump',   c:'#7cc9b4', k:'#ffffff', band:'#ffffff'},
+  keto:   {n:'Ketoconazol gel', s:'tube', c:'#f2609a', k:'#a8245c', l:'KET'},
   celes:  {n:'Celestoderm',  s:'tube',   c:'#ffffff', k:'#c23b43', band:'#c23b43'},
-  kelual: {n:'Kelual emulsión', s:'tube', c:'#7cc9b4', k:'#ffffff', band:'#ffffff'},
-  vitc:   {n:'Vitamina C',   s:'drop',   c:'#ff9838', k:'#1b2f3a', l:'C'},
-  retinal:{n:'Retinal',      s:'drop',   c:'#ffcb2e', k:'#1b2f3a', l:'R'},
-  cafe:   {n:'Cafeína',      s:'drop',   c:'#9a6643', k:'#1b2f3a', l:'CAF'},
+  kelual: {n:'Kelual emulsión', s:'tube', c:'#ffffff', k:'#2f7fc1', band:'#2f7fc1'},
+  vitc:   {n:'Vitamina C Revox 20 %',   s:'drop',   c:'#ff9838', k:'#1b2f3a', l:'C'},
+  retinal:{n:'Retinal Revox 0,2 %',      s:'drop',   c:'#ffcb2e', k:'#1b2f3a', l:'R'},
+  cafe:   {n:'Cafeína Revox 5 %',      s:'drop',   c:'#9a6643', k:'#1b2f3a', l:'CAF'},
   zik:    {n:'Gel Zi-K',     s:'tube',   c:'#a5d66b', k:'#4a7c2b', l:'Zi-K'},
-  spf:    {n:'Protector solar SPF 50', s:'flat', c:'#ffffff', k:'#f58220', l:'50'},
+  spf:    {n:'Anthelios SPF 50', s:'flat', c:'#ffffff', k:'#f58220', l:'50'},
   bha:    {n:'BHA (ácido salicílico)', s:'bottle', c:'#c9b6ea', k:'#7756b3', l:'BHA'},
   glico:  {n:'Tónico glicólico', s:'bottle', c:'#f3cf9f', k:'#b9823c'}
 };
@@ -254,7 +254,7 @@ function render() {
   // Brote
   $('parts').innerHTML = btn('part','1',state.part==='1','<span class="bs">'+bottle('celes',54)+bottle('celes',54)+'</span>Días 1 a 3<br>2 al día')
                        + btn('part','2',state.part==='2','<span class="bs">'+bottle('celes',54)+'</span>Días 4 a 6<br>1 al día');
-  const first = state.part === '1', SPF = ['spf','Factor de protección solar. Repetir si estás en la calle'];
+  const first = state.part === '1', SPF = ['spf','Protector solar. Repetir si estás en la calle'];
   const am = [MIC, ['cerave']];
   if (first) am.push(['celes','Primera del día']);
   am.push(SPF);
@@ -266,7 +266,7 @@ function render() {
   const wk = state.week, d = state.day, kind = i => RETINAL[wk].includes(i) ? 'retinal' : KETO.includes(i) ? 'keto' : '';
   $('weeks').innerHTML = btn('week','a',wk==='a','<b>Semana A</b><br>Libras X y J') + btn('week','b',wk==='b','<b>Semana B</b><br>Trabajas X y J') + btn('week','t',wk==='t','<b>Tarde</b><br>Todas igual');
   $('days').innerHTML = DAYS.map((n,i) => '<button data-day="'+i+'" aria-pressed="'+(i===d)+'" class="'+kind(i)+'" aria-label="'+n+(wk==='t'?'':WORK[wk].includes(i)?', turno de noche':', libre')+'"><b>'+SHORT[i]+'</b><span class="mk">'+(WORK[wk].includes(i)?MOON(19):'')+'</span>'+'<span class="row">'+bottle(kind(i)==='keto'?'keto':'cerave',44)+'</span><span class="row">'+(kind(i)==='retinal'?bottle('retinal',44):'')+'</span><span class="row">'+bottle(kind(i)==='retinal'?'zik':'kelual',44)+'</span></button>').join('');
-  $('legend').innerHTML = '<span><i style="background:var(--amber)"></i>Retinal</span><span><i style="background:var(--blue)"></i>Ketoconazol</span><span><i></i>Normal</span>'+(wk==='t'?'':'<span>'+MOON(18)+'Turno de noche</span>');
+  $('legend').innerHTML = '<span><i style="background:var(--amber)"></i>Retinal</span><span><i style="background:var(--pink)"></i>Ketoconazol</span><span><i></i>Normal</span>'+(wk==='t'?'':'<span>'+MOON(18)+'Turno de noche</span>');
 
   const m = [MIC, ['cerave'], ['vitc','En la cara'], ['cafe','En el contorno de ojos']];
   if (kind(d) === 'retinal') m.push(['kelual','Hoy sí, porque por la noche toca retinal']);
